@@ -1,0 +1,305 @@
+/* 🌍 Global Reset & Basics */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f8fafc;
+  color: #2d3436;
+  line-height: 1.5;
+}
+
+/* 🩺 Header */
+.header {
+  background: linear-gradient(90deg, #2e86de, #48dbfb);
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* 🧭 Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #dfe6e9;
+  padding: 0.75rem 1rem;
+  position: sticky;
+  top: 65px; /* sits right under header */
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #2d3436;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: #0984e3;
+}
+
+/* 📦 Main Container */
+.container {
+  padding: 2rem 4rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+}
+
+/* 🔍 Search Bar */
+.search-bar {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #b2bec3;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.search-bar:focus {
+  box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.3);
+}
+
+/* ➕ Add Patient Form */
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.add-form input {
+  flex: 1 1 150px;
+  padding: 0.6rem;
+  border: 1px solid #b2bec3;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.add-form button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  background: #0984e3;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-form button:hover {
+  background: #74b9ff;
+}
+
+/* 🧍 Patient Grid */
+.patient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 🧾 Patient Card */
+.patient-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.patient-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.patient-card h3 {
+  color: #0984e3;
+  margin-bottom: 0.5rem;
+}
+
+.patient-card p {
+  font-size: 0.95rem;
+  color: #636e72;
+  margin: 0.3rem 0;
+}
+
+.patient-card button {
+  margin-top: 0.8rem;
+  padding: 0.5rem 1rem;
+  background: #00b894;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.patient-card button:hover {
+  background: #55efc4;
+}
+
+/* 🪟 Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* 📋 Modal Box */
+.modal {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.modal h2 {
+  color: #2d3436;
+  margin-bottom: 0.5rem;
+}
+
+.modal p {
+  color: #636e72;
+  margin: 0.3rem 0;
+}
+
+.modal button {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.6rem;
+  background: #d63031;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal button:hover {
+  background: #ff7675;
+}
+
+/* ⚠️ Error / Loading */
+.error {
+  color: #d63031;
+  font-weight: bold;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* 🦶 Footer */
+.footer {
+  background: #2e86de;
+  color: white;
+  text-align: center;
+  padding: 1.2rem 1rem;
+  margin-top: 3rem;
+  position: bottom;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.footer p {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links a {
+  color: #dfe6e9;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+html, body, #root, .App {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  flex: 1;
+}
+/* 🏥 Header and Logo Styling */
+.header {
+  background: linear-gradient(90deg, #2e86de, #48dbfb);
+  color: white;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* change to 'space-between' if you later move nav here */
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: white;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}

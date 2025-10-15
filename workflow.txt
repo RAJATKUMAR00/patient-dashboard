@@ -1,0 +1,23 @@
+patient-dashboard/
+│
+├── public/
+│   ├── index.html
+│   └── logo.png
+│
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── PatientCard.jsx
+│   │   ├── PatientModal.jsx
+│   │   ├── AddPatientForm.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Patients.jsx
+│   │   ├── About.jsx
+│   │
+│   ├── App.jsx
+│   ├── index.js
+│   ├── styles.css
+│
+└── package.json
